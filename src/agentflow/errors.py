@@ -16,3 +16,14 @@ class InvalidRequestError(ModelError):
 
 class ProviderError(ModelError):
     """Any other provider-side failure."""
+
+class ToolError(Exception):
+    """A tool failed in a way the model can recover from. Returned to the model as a result."""
+
+
+class MaxStepsExceeded(Exception):
+    """The agent loop hit its step limit without a final answer."""
+
+    def __init__(self, max_steps: int) -> None:
+        super().__init__(f"agent did not finish within {max_steps} steps")
+        self.max_steps = max_steps

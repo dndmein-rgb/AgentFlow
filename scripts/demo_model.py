@@ -12,10 +12,10 @@ def main() -> None:
     )
     print(result.text)
     print(
-        f"finish={result.finish_reason} "
-        f"prompt={result.prompt_tokens} "
-        f"output={result.output_tokens} "
-        f"total={result.total_tokens}"
+        f"\nfinish={result.finish_reason} "
+        f"\nprompt={result.prompt_tokens} "
+        f"\noutput={result.output_tokens} "
+        f"\ntotal={result.total_tokens}"
     )
 
 
