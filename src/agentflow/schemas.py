@@ -64,3 +64,11 @@ class AgentResult(BaseModel):
     answer: str
     steps: int
     transcript: list[Message]
+
+
+class TaskClassification(BaseModel):
+    """Structured label the classifier must return for a user request."""
+
+    task_type: Literal["general", "research", "analysis", "complex"]
+    requires_tools: bool
+    explanation: str

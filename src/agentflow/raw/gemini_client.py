@@ -83,9 +83,9 @@ class GeminiChatClient:
         text = extract_text(response)
 
         return ModelTurn(
-                    text=text or None,
-                    tool_calls=calls,
-                )
+            text=text or None,
+            tool_calls=calls,
+        )
 
 
 def extract_text(response: types.GenerateContentResponse) -> str:

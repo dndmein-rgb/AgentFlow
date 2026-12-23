@@ -1,4 +1,3 @@
-
 from collections.abc import Mapping
 
 from pydantic import ValidationError
