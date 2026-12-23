@@ -17,6 +17,7 @@ class InvalidRequestError(ModelError):
 class ProviderError(ModelError):
     """Any other provider-side failure."""
 
+
 class ToolError(Exception):
     """A tool failed in a way the model can recover from. Returned to the model as a result."""
 

@@ -1,3 +1,5 @@
+from rich import print
+
 from agentflow.config import load_settings
 from agentflow.raw.agent_loop import run_agent
 from agentflow.raw.gemini_client import GeminiChatClient
@@ -14,7 +16,7 @@ def main() -> None:
         max_steps=5,
     )
     print(result.answer)
-    print(f"steps={result.steps}")
+    print(f"\nsteps={result.steps}")
     for message in result.transcript:
         print(message.model_dump_json(exclude_none=True))
 

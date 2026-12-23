@@ -1,4 +1,3 @@
-
 from google import genai
 from google.genai import types
 
@@ -47,12 +46,8 @@ class GeminiChatClient:
             A ModelTurn containing the generated text and any
             function calls requested by Gemini.
         """
-        system_parts = [
-            m.content for m in messages if m.role == "system" and m.content
-        ]
-        contents = [
-            _to_content(m) for m in messages if m.role != "system"
-        ]
+        system_parts = [m.content for m in messages if m.role == "system" and m.content]
+        contents = [_to_content(m) for m in messages if m.role != "system"]
 
         declarations = [
             types.FunctionDeclaration(
@@ -65,9 +60,7 @@ class GeminiChatClient:
 
         config = types.GenerateContentConfig(
             system_instruction="\n".join(system_parts) or None,
-            tools=[
-                types.Tool(function_declarations=declarations)
-            ] if declarations else None,
+            tools=[types.Tool(function_declarations=declarations)] if declarations else None,
         )
 
         response = self._client.models.generate_content(  # pyright: ignore[reportUnknownMemberType]
@@ -87,10 +80,58 @@ class GeminiChatClient:
                 )
             )
 
+        text = extract_text(response)
+
         return ModelTurn(
-            text=response.text,
-            tool_calls=calls,
-        )
+                    text=text or None,
+                    tool_calls=calls,
+                )
+
+
+def extract_text(response: types.GenerateContentResponse) -> str:
+    """Concatenate the visible text parts of the first candidate.
+
+    Skips thought parts and function-call parts. Unlike response.text,
+    this never warns about non-text parts and never returns a surprise
+    value when the candidate has no text.
+
+    Args:
+        response: Raw response from the Gemini SDK.
+
+    Returns:The concatenated text, or an empty string if there is none.
+    """
+    if not response.candidates:
+        return ""
+    candidate = response.candidates[0]
+
+    if candidate.content is None or not candidate.content.parts:
+        return ""
+
+    chunks: list[str] = []
+
+    for part in candidate.content.parts:
+        if part.thought or part.function_call is not None:
+            continue
+        if part.text:
+            chunks.append(part.text)
+
+    return "".join(chunks)
+
+
+def extract_finish_reason(response: types.GenerateContentResponse) -> str:
+    """Return the first candidate's finish reason as a readable string.
+
+    Args:
+        response: Raw response from the Gemini SDK.
+
+    Returns:
+        The finish reason name, or "NONE" if the response had no candidates.
+    """
+    if not response.candidates:
+        return "NONE"
+
+    reason = response.candidates[0].finish_reason
+    return reason.name if reason is not None else "NONE"
 
 
 def _to_content(message: Message) -> types.Content:
