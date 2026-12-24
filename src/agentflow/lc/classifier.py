@@ -1,5 +1,6 @@
 """Classify a user request into a TaskClassification, two ways."""
 
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
@@ -18,7 +19,12 @@ JSON_RULE = (
 )
 
 
-def classify_structured(llm: BaseChatModel, request: str) -> TaskClassification:
+def classify_structured(
+    llm: BaseChatModel,
+    request: str,
+    *,
+    callbacks: list[BaseCallbackHandler] | None = None,
+) -> TaskClassification:
     """Classify a request using with_structured_output.
 
     The model is asked for a TaskClassification directly. The result is
@@ -36,7 +42,8 @@ def classify_structured(llm: BaseChatModel, request: str) -> TaskClassification:
     """
     structured = llm.with_structured_output(TaskClassification)
     result = structured.invoke(
-        [SystemMessage(content=CLASSIFY_SYSTEM), HumanMessage(content=request)]
+        [SystemMessage(content=CLASSIFY_SYSTEM), HumanMessage(content=request)],
+        config={"callbacks": callbacks or []},
     )
     if not isinstance(result, TaskClassification):
         raise TypeError(f"expected TaskClassification, got {type(result).__name__}")

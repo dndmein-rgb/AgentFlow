@@ -1,0 +1,1 @@
+"""Evaluation harness: labeled cases, a runner, and accuracy reporting."""

@@ -1,0 +1,9 @@
+{"case_id":"c01","expected_task_type":"general","predicted_task_type":"general","expected_requires_tools":false,"predicted_requires_tools":false,"tools_correct":true,"task_type_correct":true,"error":null}
+{"case_id":"c02","expected_task_type":"general","predicted_task_type":"general","expected_requires_tools":true,"predicted_requires_tools":false,"tools_correct":false,"task_type_correct":true,"error":null}
+{"case_id":"c03","expected_task_type":"analysis","predicted_task_type":"research","expected_requires_tools":false,"predicted_requires_tools":false,"tools_correct":true,"task_type_correct":false,"error":null}
+{"case_id":"c04","expected_task_type":"analysis","predicted_task_type":"analysis","expected_requires_tools":true,"predicted_requires_tools":true,"tools_correct":true,"task_type_correct":true,"error":null}
+{"case_id":"c05","expected_task_type":"research","predicted_task_type":"research","expected_requires_tools":true,"predicted_requires_tools":true,"tools_correct":true,"task_type_correct":true,"error":null}
+{"case_id":"c06","expected_task_type":"complex","predicted_task_type":"complex","expected_requires_tools":false,"predicted_requires_tools":false,"tools_correct":true,"task_type_correct":true,"error":null}
+{"case_id":"c07","expected_task_type":"general","predicted_task_type":"general","expected_requires_tools":false,"predicted_requires_tools":false,"tools_correct":true,"task_type_correct":true,"error":null}
+{"case_id":"c08","expected_task_type":"research","predicted_task_type":"research","expected_requires_tools":true,"predicted_requires_tools":true,"tools_correct":true,"task_type_correct":true,"error":null}
+{"summary": true, "total": 8, "task_type_accuracy": 0.875, "tools_accuracy": 0.875, "errors": 0}
