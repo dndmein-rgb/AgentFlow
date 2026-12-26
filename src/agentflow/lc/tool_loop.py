@@ -38,6 +38,17 @@ def answer_with_calculator(llm: BaseChatModel, question: str) -> str:
 
     for call in first.tool_calls:
         result = calculator.invoke(call["args"])
+        print("TOOL RESULT:", repr(result), "ID:", repr(call["id"]))
         messages.append(ToolMessage(content=str(result), tool_call_id=call["id"] or ""))
+    messages.append(
+        HumanMessage(
+            content="Using the calculator result, answer the original question in one sentence."
+        )
+    )
     final = bound.invoke(messages)
-    return message_text(final)
+    text = message_text(final)
+    if not text:
+        raise RuntimeError(
+            f"model returned no text; finish_reason={final.response_metadata.get('finish_reason')}"
+        )
+    return text

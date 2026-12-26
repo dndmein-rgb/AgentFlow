@@ -28,6 +28,7 @@ def main() -> None:
 
     for request in REQUESTS:
         final = graph.invoke(initial_state(request))
+
         print(f"\n[bold]request:[/bold] {request}")
         print(f"[bold]route:[/bold] {final['trace']}")
         print(f"[bold]answer:[/bold] {final['answer']}")
